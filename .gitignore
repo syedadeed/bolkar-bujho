@@ -5,3 +5,7 @@ demo/*.mkv
 demo/*.mp4
 demo/*.wav
 demo/raw/
+
+# submission artifacts
+deck/*.pdf
+demo-video.mp4

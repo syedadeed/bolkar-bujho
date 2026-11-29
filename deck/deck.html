@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Bolkar Bujho — pitch deck</title>
+<link rel="stylesheet" href="../public/fonts/fonts.css" />
+<style>
+  :root {
+    --paper:#f1e8d6; --ink:#191712; --ink-2:#3f3a2e; --mute:#7b7362;
+    --rule:#d5c9b2; --marigold:#e0972a; --indigo:#243a6b; --red:#ae3a26;
+    --ui:"Archivo","Noto Sans Devanagari",system-ui,sans-serif;
+    --hi:"Noto Serif Devanagari","Noto Sans Devanagari",serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  * { box-sizing:border-box; }
+  html,body { margin:0; padding:0; background:var(--paper); color:var(--ink); font-family:var(--ui); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  @page { size: 16in 9in; margin:0; }
+  .slide { width:16in; height:9in; position:relative; page-break-after:always; overflow:hidden; padding:0.7in 0.9in; display:flex; flex-direction:column; background:var(--paper); }
+  .slide:last-child { page-break-after:auto; }
+  .slide::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0.4; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E"); }
+  .top { display:flex; justify-content:space-between; align-items:center; font:500 11px/1 var(--mono); letter-spacing:0.18em; text-transform:uppercase; color:var(--mute); border-bottom:2px solid var(--ink); padding-bottom:14px; }
+  .top .mark { width:26px; height:26px; display:grid; place-items:center; background:var(--marigold); border:1.5px solid var(--ink); font:600 14px/1 var(--hi); color:var(--ink); }
+  .body { flex:1; display:grid; gap:18px; padding-top:26px; position:relative; z-index:1; }
+  h1 { font-size:54px; line-height:0.98; letter-spacing:-0.04em; font-weight:700; margin:0; text-wrap:balance; }
+  h1 em { font-style:normal; background:linear-gradient(transparent 62%, #f4cd84 62%); }
+  h2 { font-size:26px; line-height:1.15; letter-spacing:-0.02em; font-weight:600; margin:0 0 10px; }
+  p { font-size:17px; line-height:1.5; color:var(--ink-2); margin:0; max-width:62ch; }
+  .lede { font-size:20px; color:var(--ink-2); max-width:58ch; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; }
+  .card { border:1.5px solid var(--ink); background:var(--paper); padding:18px 20px; box-shadow:4px 4px 0 rgba(25,23,18,.12); }
+  .card .label { font:600 10px/1 var(--mono); letter-spacing:0.14em; text-transform:uppercase; color:var(--mute); margin-bottom:8px; }
+  .card b { display:block; font-size:20px; letter-spacing:-0.02em; margin-bottom:6px; }
+  .card p { font-size:14px; }
+  .big { font:700 78px/0.9 var(--ui); letter-spacing:-0.05em; color:var(--marigold); }
+  .num { font:700 46px/0.9 var(--ui); letter-spacing:-0.04em; color:var(--marigold); }
+  .bullet { display:grid; grid-template-columns:24px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--rule); font-size:16px; line-height:1.45; color:var(--ink-2); }
+  .bullet:first-child { border-top:0; padding-top:0; }
+  .bullet .n { font:600 11px/1.7 var(--mono); color:var(--red); }
+  .stamp { display:inline-block; border:2px solid var(--red); color:var(--red); padding:6px 10px; font:700 9.5px/1.3 var(--mono); letter-spacing:0.12em; text-transform:uppercase; transform:rotate(-3deg); }
+  .footer { font:500 10px/1 var(--mono); letter-spacing:0.12em; text-transform:uppercase; color:var(--mute); display:flex; justify-content:space-between; border-top:1px solid var(--rule); padding-top:12px; margin-top:auto; }
+  .hi { font-family:var(--hi); }
+  code { font:500 13px var(--mono); background:rgba(25,23,18,.06); padding:1px 6px; }
+  .tag { display:inline-block; border:1px solid var(--rule-2); padding:3px 8px; font:500 10px/1 var(--mono); letter-spacing:0.08em; text-transform:uppercase; }
+  .quote { font-family:var(--hi); font-size:20px; font-weight:600; line-height:1.4; color:var(--ink); border-left:3px solid var(--marigold); padding-left:14px; max-width:52ch; }
+  .mono { font-family:var(--mono); }
+  ul { margin:0; padding-left:20px; }
+  li { font-size:16px; line-height:1.5; color:var(--ink-2); margin:4px 0; }
+  .small { font-size:13px; color:var(--mute); }
+  .red { color:var(--red); }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div class="top"><span>Bolkar Bujho · pitch deck</span><div class="mark">अ</div></div>
+  <div class="body">
+    <p class="eyebrow" style="font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);">Build for Bharat · Round 2 · Nov 2026</p>
+    <h1>A wrong answer is<br />not the whole answer.</h1>
+    <p class="lede">A teacher-controlled spoken assessment station for Hindi classrooms. A child answers a maths question aloud; the station asks one follow-up, checks a second item, and offers the teacher a <em>possible</em> pattern — never a label. The teacher decides.</p>
+    <div class="grid3" style="margin-top:20px;">
+      <div class="card"><div class="label">Theme</div><b>Inclusive education</b><p>First-generation learners, Hindi and Bhojpuri at home.</p></div>
+      <div class="card"><div class="label">Where</div><b>Patna, Bihar</b><p>One shared tablet, patchy 4G, offline-first.</p></div>
+      <div class="card"><div class="label">Time per child</div><b>~90 seconds</b><p>One question, one follow-up, one more item.</p></div>
+    </div>
+    <p class="small" style="margin-top:12px;">Syed Fraah Adeed · Team Ogaboga · syedadeed0@gmail.com</p>
+  </div>
+  <div class="footer"><span>1 / 12</span><span>Live: syedadeed.github.io/bolkar-bujho</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>The problem</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>A worksheet says right or wrong. It never says why.</h2>
+    <p class="lede">In a crowded classroom a teacher cannot hear every child’s explanation. A written sheet marks the answer, not the thinking behind it. A child who is more comfortable speaking Hindi or Bhojpuri may stay silent rather than write a long explanation.</p>
+    <div class="grid2" style="margin-top:18px;">
+      <div>
+        <div class="bullet"><span class="n">01</span><span><b>The teacher</b> has 50 children and one tablet. She needs one useful clue for tomorrow, not a permanent label.</span></div>
+        <div class="bullet"><span class="n">02</span><span><b>The child</b> can say “I subtracted the smaller digit from the larger one” faster than writing it. Writing is the barrier, not the thinking.</span></div>
+        <div class="bullet"><span class="n">03</span><span><b>The system</b> already collects scores. It almost never collects the explanation that would change the next lesson.</span></div>
+      </div>
+      <div class="card" style="align-self:start;">
+        <div class="label">What we are not building</div>
+        <p>Not an AI tutor. Not a proctor. Not a score generator. Not a chatbot. The teacher stays the decision-maker.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>2 / 12</span><span>Problem</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>The insight</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>The same wrong answer can come from two different mistakes.</h2>
+    <p class="lede">45 − 27 = 22 and 45 − 27 = 28 are both wrong, but they need different teaching. One is a smaller-from-larger strategy. The other is an unpaid borrow. You cannot tell which from the answer alone. You have to ask.</p>
+    <div class="grid2" style="margin-top:18px;">
+      <div class="card">
+        <div class="label">45 − 27 → 22</div>
+        <b>Subtraction strategy pattern</b>
+        <p>The smaller digit is subtracted from the larger one, column by column. 4 from 2 gives 2, 5 from 7 gives 2.</p>
+        <p class="small" style="margin-top:8px;">Teaching move: exchange one ten for ten ones, then try again with counters.</p>
+      </div>
+      <div class="card">
+        <div class="label">45 − 27 → 28</div>
+        <b>Place value pattern</b>
+        <p>A ten was borrowed but not paid back before subtracting.</p>
+        <p class="small" style="margin-top:8px;">Teaching move: draw tens and ones, cross out the borrowed ten, then subtract.</p>
+      </div>
+    </div>
+    <p class="quote" style="margin-top:18px;">“Two answers suggest a possible subtraction strategy pattern — review.”<br /><span class="small">The station says possible. Never certain. Never a diagnosis.</span></p>
+  </div>
+  <div class="footer"><span>3 / 12</span><span>Insight</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>The product</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>One question. One follow-up. One more item. Then you decide.</h2>
+    <div class="grid2" style="margin-top:10px;">
+      <div>
+        <div class="bullet"><span class="n">01</span><span><b>Hand over.</b> “Turn 1 · Hand the tablet to the child.” Audio: “Suno, phir apne shabdon mein jawab do.” One mic button. No typing.</span></div>
+        <div class="bullet"><span class="n">02</span><span><b>Question.</b> “45 mein se 27 ghataane par kitna bachega?” 20-second timer, replay, “Mujhe poora samajh nahi aaya.”</span></div>
+        <div class="bullet"><span class="n">03</span><span><b>Follow-up.</b> Child says “22.” Station: “Theek hai. Ab samjhao.” Then: “Aapne ikai waale ankon kaise ghataaye?”</span></div>
+        <div class="bullet"><span class="n">04</span><span><b>Second item.</b> “62 mein se 38 ghataane par kitna bachega?” Child says “36.” A distinct item, not a repeat.</span></div>
+      </div>
+      <div>
+        <div class="bullet"><span class="n">05</span><span><b>Signal.</b> Only after two distinct items: “Two answers suggest a possible subtraction strategy pattern — review.” One wrong answer alone shows “Needs another check — no pattern yet.”</span></div>
+        <div class="bullet"><span class="n">06</span><span><b>Teacher gate.</b> “Use this teaching hypothesis” or “Not enough evidence.” Nothing is shown to the child.</span></div>
+        <div class="bullet"><span class="n">07</span><span><b>Intervention.</b> Only after acceptance: “Use 45 counters: exchange one ten for ten ones, then try 45 − 27 again.” Editable. One activity. Caveat: a follow-up does not prove understanding.</span></div>
+        <div class="bullet"><span class="n">08</span><span><b>Close.</b> “Turn complete · screen clears in 5 s.” Answers wipe. Next child starts fresh.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>4 / 12</span><span>Product</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>Why voice</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>Voice is the preferred input, not a feature added on top.</h2>
+    <div class="grid2">
+      <div>
+        <div class="bullet"><span class="n">01</span><span>A child can answer without writing a long explanation. Writing is the barrier, not the thinking.</span></div>
+        <div class="bullet"><span class="n">02</span><span>A teacher cannot conduct a private follow-up with every student in a large class. The station can.</span></div>
+        <div class="bullet"><span class="n">03</span><span>Children speak Bhojpuri-accented Hindi and often mix both in one sentence. Some answer in one word. Speaking is what they have.</span></div>
+        <div class="bullet"><span class="n">04</span><span>One tablet is enough. Selected children rotate through the station over several lessons. Targeted assessment, not 50 at once.</span></div>
+      </div>
+      <div class="card">
+        <div class="label">Two tested Bhojpuri assets</div>
+        <p class="quote" style="font-size:17px;">“Suno, phir apne shabdon mein jawab do.”</p>
+        <p class="small" style="margin-top:10px;">And the answer variant “pandra.” Broader Bhojpuri recognition is not claimed. Honesty about the boundary is part of the design.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>5 / 12</span><span>Voice</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>Who it is for</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>Teachers of grades 3–5 in Hindi-medium government schools.</h2>
+    <div class="grid2">
+      <div>
+        <p>One class teacher, about 50 children, low tech confidence, one shared Android tablet or phone, patchy 4G. Teacher copy in short English, child copy in Hindi.</p>
+        <div class="card" style="margin-top:16px;">
+          <div class="label">Bottom-up market</div>
+          <ul>
+            <li>India: ~10.1 lakh government schools, ~8.9 lakh elementary (UDISE+ 2024-25).</li>
+            <li>Bihar: ~76,000 government schools.</li>
+            <li>~3.4 lakh private unaided recognised schools — the freemium tier.</li>
+            <li>One station per school is the unit. Even 1% adoption is ~10,000 stations.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="label">Why now</div>
+          <p>ASER 2024 shows roughly a third of grade-3 children can do subtraction. The gap is not calculation speed; it is number sense and place value, caught early. A teacher who knows <em>why</em> a child is stuck changes the next lesson. Today she rarely does.</p>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="label">Adoption channel</div>
+          <p>SCERT and district teacher-training (DIKSHA). NGO partners (Pratham, ASER) for field deployment. Private schools on a freemium tier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>6 / 12</span><span>Users and market</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>What it depends on</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>Zero API keys. Zero cloud models. Zero marginal cost per child.</h2>
+    <div class="grid2">
+      <div>
+        <div class="bullet"><span class="n">01</span><span><b>Browser Web Speech API (hi-IN)</b> — free, on Android Chrome. The default live path. Depends on Chrome’s speech service being reachable; degrades gracefully.</span></div>
+        <div class="bullet"><span class="n">02</span><span><b>Bundled audio</b> — 16 clips generated at build time (Piper TTS). Works fully offline. No network in the flow.</span></div>
+        <div class="bullet"><span class="n">03</span><span><b>IndexedDB + service worker</b> — all data on the device. No account, no server, no sync.</span></div>
+        <div class="bullet"><span class="n">04</span><span><b>No LLM in the decision loop.</b> Three deterministic rules. Auditable by a teacher or a reviewer.</span></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="label">Risks and mitigations</div>
+          <ul>
+            <li><b>ASR availability.</b> Chrome’s recogniser needs a network to Google. Mitigation: seeded audio mode is a first-class path, clearly labelled, and runs the same rules.</li>
+            <li><b>Accent coverage.</b> Only two Bhojpuri phrases are tested. We never claim more.</li>
+            <li><b>Teacher adoption.</b> Mitigation: 90-second turn, no setup, no login, works offline, clears itself.</li>
+            <li><b>Cost at scale.</b> Zero inference cost. The only cost is hosting a static bundle.</li>
+          </ul>
+        </div>
+        <p class="small" style="margin-top:10px;">Wispr Flow is the sponsor and a build tool we used to dictate the spec. It is not a runtime dependency, and no key is required to run the app.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>7 / 12</span><span>Dependencies</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>Safety and data</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>A hypothesis is not a diagnosis. The teacher decides.</h2>
+    <div class="grid2">
+      <div>
+        <div class="bullet"><span class="n">01</span><span><b>Three rules only.</b> Subtraction strategy, place value, unclear speech. Each produces an answer pattern, not a label.</span></div>
+        <div class="bullet"><span class="n">02</span><span><b>Never infer</b> intelligence, disability, accent quality, emotion or permanent ability.</span></div>
+        <div class="bullet"><span class="n">03</span><span><b>Teacher review is mandatory.</b> One wrong answer alone never creates a signal. Uncertain speech is never marked wrong.</span></div>
+        <div class="bullet"><span class="n">04</span><span><b>Intervention only after acceptance.</b> The child never sees a score, a label or a diagnosis.</span></div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="label">Stored on the device</div>
+          <ul>
+            <li>Turn number, question id, answer category, explanation category, signal, retry count.</li>
+            <li>No raw audio. No transcript text. No real names. Aliases only.</li>
+            <li>“Delete class data” removes the store and resets the station.</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="label">Real deployment needs</div>
+          <p>Guardian consent and data governance. The prototype keeps everything local and shows “Prototype mode · seeded audio · no child data” on screen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>8 / 12</span><span>Safety</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>Testing</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>Does a teacher finish a turn unaided, and accept the hypothesis?</h2>
+    <div class="grid2">
+      <div>
+        <div class="card">
+          <div class="label">Plan</div>
+          <ul>
+            <li>5 teachers, 20 children, grades 3–5, Patna district.</li>
+            <li>Each teacher runs 3 turns alone, no help from us.</li>
+            <li>Measure: turn completion rate, time per turn, teacher acceptance rate, agreement between teacher and station on the pattern.</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="label">Acceptance criteria (from the spec)</div>
+          <ul>
+            <li>One wrong answer never creates a signal.</li>
+            <li>Uncertain speech is never marked wrong.</li>
+            <li>The teacher can reject. Intervention only after acceptance.</li>
+            <li>The station clears between children.</li>
+            <li>The demo works offline and distinguishes seeded from live.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="label">Failure states, all visible</div>
+          <ul>
+            <li>Noise or low confidence: “Sunai nahi diya”, replay once, never wrong.</li>
+            <li>Accent or mixed language: untested words are UNCERTAIN, not wrong.</li>
+            <li>Misheard number: “Kya aapne 22 kaha? Haan / Dobara boliye.”</li>
+            <li>Silence or timeout: prompt once, then “Koi jawab nahi · skip.”</li>
+            <li>Mic denied: teacher picks the answer or plays a demo.</li>
+            <li>Network loss: bundled audio and local rules; “Offline · demo mode.”</li>
+            <li>Two failures on one item: stop, “Teacher review needed,” log UNCERTAIN_ASR, never guess.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>9 / 12</span><span>Testing</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>Launch plan</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>Bihar first, then the Hindi belt, then the country.</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="label">0–3 months</div>
+        <b>Bihar cluster</b>
+        <p>5 schools in Patna district. Weekly visits. Fix the flow with real teachers. Publish a 2-page findings note.</p>
+      </div>
+      <div class="card">
+        <div class="label">3–9 months</div>
+        <b>SCERT / DIKSHA</b>
+        <p>Pilot with a district teacher-training cohort. Add 3 more subtraction and place-value items. Hindi voice improvements.</p>
+      </div>
+      <div class="card">
+        <div class="label">9–18 months</div>
+        <b>NGO + freemium</b>
+        <p>Pratham / ASER for field deployment. Private schools on a paid tier. On-device ASR (Vosk) so it works with no network at all.</p>
+      </div>
+    </div>
+    <p class="quote" style="margin-top:20px;">“Round 3 continues developing the same idea.”<br /><span class="small">We build the full version at the finale: more skills, more languages, a teacher dashboard, guardian consent and data governance.</span></p>
+  </div>
+  <div class="footer"><span>10 / 12</span><span>Launch</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>Roadmap</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h2>What we will not do in Round 2, and why.</h2>
+    <div class="grid2">
+      <div>
+        <p class="lede" style="font-size:18px;">Out of scope, deliberately. The prototype does one thing well.</p>
+        <ul style="margin-top:12px;">
+          <li>Open-ended tutoring or curriculum generation.</li>
+          <li>Grading, ranking, or permanent labels.</li>
+          <li>Identification of children, emotion detection.</li>
+          <li>Broad Bhojpuri claims beyond two tested phrases.</li>
+          <li>Real child recordings or parent analytics.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <div class="label">Next, in Round 3</div>
+          <ul>
+            <li>More skills: multiplication, fractions, place value.</li>
+            <li>Offline ASR so no cloud is needed at all.</li>
+            <li>Hindi and Bhojpuri expansion with tested phrases.</li>
+            <li>Teacher dashboard and consent flows.</li>
+            <li>Transfer test: a new item to check whether the activity worked.</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <div class="label">Repo</div>
+          <p class="mono" style="font-size:12px;">github.com/syedadeed/bolkar-bujho<br />syedadeed.github.io/bolkar-bujho</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>11 / 12</span><span>Roadmap</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span>Team</span><div class="mark">अ</div></div>
+  <div class="body">
+    <h1 style="font-size:44px;">Built by three people who<br />want a teacher to know<br />why, not just what.</h1>
+    <div class="grid3" style="margin-top:24px;">
+      <div class="card"><div class="label">Syed Fraah Adeed</div><b>Owner</b><p>syedadeed0@gmail.com</p></div>
+      <div class="card"><div class="label">Kushagra Trivedi</div><b>Teammate</b><p></p></div>
+      <div class="card"><div class="label">Priyesh Kumar Pandey</div><b>Teammate</b><p></p></div>
+    </div>
+    <div class="card" style="margin-top:20px;">
+      <div class="label">What we are asking for</div>
+      <p>A shortlist to the finale, so we can build the full version: more skills, more languages, a teacher dashboard, and a real pilot in one Patna school. The prototype already runs offline on one tablet.</p>
+    </div>
+    <p class="small" style="margin-top:14px;">Demo video and live link accompany this deck. The app starts with <code>docker compose up</code> and no secret keys.</p>
+  </div>
+  <div class="footer"><span>12 / 12</span><span>Team and ask</span></div>
+</section>
+
+</body>
+</html>
+YML
