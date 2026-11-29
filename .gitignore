@@ -1,0 +1,7 @@
+node_modules
+.env
+.DS_Store
+demo/*.mkv
+demo/*.mp4
+demo/*.wav
+demo/raw/

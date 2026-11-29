@@ -1,0 +1,18 @@
+{
+  "name": "Bolkar Bujho — a spoken assessment station",
+  "short_name": "Bolkar Bujho",
+  "description": "A teacher-controlled spoken assessment loop for Hindi classrooms. One question, one follow-up, one more item, then a hypothesis the teacher decides on.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1e8d6",
+  "theme_color": "#f1e8d6",
+  "lang": "en-IN",
+  "icons": [
+    { "src": "icons/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

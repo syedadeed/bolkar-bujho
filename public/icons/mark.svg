@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#101d19"/>
+  <rect x="56" y="56" width="400" height="400" fill="#e0972a" stroke="#f3eddc" stroke-width="14"/>
+  <text x="256" y="352" font-family="'Noto Serif Devanagari', serif" font-size="260" font-weight="600" text-anchor="middle" fill="#191712">अ</text>
+</svg>
